@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "346279991333",
+    "project_id": "smartlens-37c33",
+    "storage_bucket": "smartlens-37c33.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346279991333:android:266bed7f89308ffe1fc7cc",
+        "android_client_info": {
+          "package_name": "com.smartlens"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBDZFvzOFlIV1q8MkexnjBZlPlmem9lbNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

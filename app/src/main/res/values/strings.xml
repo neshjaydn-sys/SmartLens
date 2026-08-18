@@ -1,0 +1,108 @@
+<resources>
+    <string name="app_name">SmartLens</string>
+    <string name="slogan">Digital trust, made understandable.</string>
+    <string name="mission">See the risk. Understand the truth.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_1_title">Not everything online is what it seems.</string>
+    <string name="onboarding_1_desc">SmartLens helps you examine messages, screenshots, websites, documents and offers before you act.</string>
+    <string name="onboarding_2_title">Don\'t just get a verdict. Get the reasoning.</string>
+    <string name="onboarding_2_desc">See the signals behind a result, how confident SmartLens is, and what could not be verified.</string>
+    <string name="onboarding_3_title">Know what to do before you act.</string>
+    <string name="onboarding_3_desc">SmartLens turns complex signals into clear, practical guidance.</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Hello,</string>
+    <string name="home_active">SmartLens is active</string>
+    <string name="home_security_title">Safety Overview</string>
+    <string name="home_security_status">System is standing by</string>
+    <string name="home_security_desc">Verify messages, links, or documents before you trust them.</string>
+    <string name="home_run_scan">Run Smart Check</string>
+    <string name="home_quick_analysis">Smart Analysis</string>
+    <string name="home_choose_source">Choose a source to verify</string>
+    <string name="home_recent_checks">Recent Checks</string>
+    <string name="home_trust_history">Your trust history</string>
+    <string name="home_view_all">View All</string>
+    <string name="home_no_history">No history yet</string>
+    <string name="home_no_history_desc">Scanned items will appear here.</string>
+
+    <!-- Scanner -->
+    <string name="scan_title">Smart Check</string>
+    <string name="scan_subtitle">Verify suspicious content for potential threats.</string>
+    <string name="scan_select_source">SELECT SOURCE</string>
+    <string name="scan_analyze">Analyze with SmartLens</string>
+    <string name="scan_msg_label">Message Content</string>
+    <string name="scan_url_label">Website URL</string>
+    <string name="scan_job_label">Job Details</string>
+    <string name="scan_inv_label">Investment Details</string>
+    <string name="scan_pay_label">Payment Details</string>
+    <string name="scan_screenshot_label">Screenshot</string>
+    <string name="scan_doc_label">Document</string>
+    <string name="scan_other_label">Other Text</string>
+    <string name="scan_msg_hint">Paste suspicious text, SMS, or email here...</string>
+    <string name="scan_url_hint">https://example-risk.com</string>
+    <string name="scan_generic_hint">Paste or type details here...</string>
+
+    <!-- QR Scanner -->
+    <string name="qr_title">Scan QR Code</string>
+    <string name="qr_hint">Align QR code within the frame</string>
+    <string name="qr_detected">QR Detected...</string>
+    <string name="qr_processing">Analyzing...</string>
+    <string name="qr_invalid">Invalid QR code</string>
+
+    <!-- Intelligence Report -->
+    <string name="report_title">Intelligence Report</string>
+    <string name="report_section_find">WHAT DID WE FIND?</string>
+    <string name="report_section_why">WHY?</string>
+    <string name="report_section_confidence">HOW CONFIDENT ARE WE?</string>
+    <string name="report_section_action">WHAT SHOULD YOU DO?</string>
+    <string name="report_confidence_label">Analysis Confidence: %1$d%%</string>
+    <string name="report_verdict_label">SmartLens Assessment</string>
+    <string name="report_next_step">Recommended Next Step</string>
+    <string name="report_back_home">Back to Home</string>
+    <string name="report_disclaimer">SmartLens provides AI-driven risk analysis. Use your best judgment before taking action.</string>
+
+    <!-- Settings -->
+    <string name="settings_personal">Personal Information</string>
+    <string name="settings_account">Account Security</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_pref">Security Preferences</string>
+    <string name="settings_notif">Notification Settings</string>
+    <string name="settings_privacy">Privacy Controls</string>
+    <string name="settings_policy">Privacy Policy</string>
+    <string name="settings_terms">Terms of Service</string>
+    <string name="settings_version">SmartLens v1.1.0</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_section_security">Security</string>
+    <string name="settings_section_about">About</string>
+
+    <!-- Generic -->
+    <string name="nav_back">Back</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Protection Shields -->
+    <string name="home_shields_title">Real-time Protection</string>
+    <string name="home_sms_shield">SMS Shield</string>
+    <string name="home_sms_shield_desc">Automatically scan incoming messages.</string>
+    <string name="home_call_shield">Call Shield</string>
+    <string name="home_call_shield_desc">Screen and identify suspicious callers.</string>
+    <string name="home_protection_active">All shields active</string>
+    <string name="home_protection_partial">Partial protection active</string>
+    <string name="home_protection_inactive">Shields are disabled</string>
+
+    <!-- Notifications -->
+    <string name="notif_threat_title">Threat Detected!</string>
+    <string name="notif_threat_desc">SmartLens detected a potential risk in a new message.</string>
+    <string name="notif_channel_name">SmartLens Security Alerts</string>
+    <string name="notif_channel_desc">Alerts for detected security threats and suspicious activity.</string>
+
+    <!-- Auth Config -->
+    <string name="default_web_client_id" translatable="false">YOUR_WEB_CLIENT_ID.apps.googleusercontent.com</string>
+</resources>

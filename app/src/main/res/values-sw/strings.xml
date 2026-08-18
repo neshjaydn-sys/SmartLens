@@ -1,0 +1,102 @@
+<resources>
+    <string name="app_name">SmartLens</string>
+    <string name="slogan">Uaminifu wa kidijitali, uliorahisishwa kueleweka.</string>
+    <string name="mission">Ona hatari. Elewa ukweli.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Ruka</string>
+    <string name="onboarding_next">Mbele</string>
+    <string name="onboarding_back">Nyuma</string>
+    <string name="onboarding_get_started">Anza Sasa</string>
+    <string name="onboarding_1_title">Sio kila kitu mtandaoni ni jinsi kinavyoonekana.</string>
+    <string name="onboarding_1_desc">SmartLens hukusaidia kukagua ujumbe, picha za skrini, tovuti, nyaraka na ofa kabla ya kuchukua hatua.</string>
+    <string name="onboarding_2_title">Usipate tu uamuzi. Pata sababu.</string>
+    <string name="onboarding_2_desc">Ona ishara nyuma ya matokeo, jinsi SmartLens inavyojiamini, na kile ambacho hakikuweza kuthibitishwa.</string>
+    <string name="onboarding_3_title">Jua nini cha kufanya kabla ya kutenda.</string>
+    <string name="onboarding_3_desc">SmartLens inabadilisha ishara tata kuwa mwongozo wazi na wa vitendo.</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Hujambo,</string>
+    <string name="home_active">SmartLens iko tayari</string>
+    <string name="home_security_title">Muhtasari wa Usalama</string>
+    <string name="home_security_status">Mfumo unasubiri</string>
+    <string name="home_security_desc">Thibitisha ujumbe, viungo, au nyaraka kabla ya kuziamini.</string>
+    <string name="home_run_scan">Anza Ukaguzi</string>
+    <string name="home_quick_analysis">Uchambuzi wa Haraka</string>
+    <string name="home_choose_source">Chagua chanzo cha kuthibitisha</string>
+    <string name="home_recent_checks">Ukaguzi wa Hivi Karibuni</string>
+    <string name="home_trust_history">Historia yako ya uaminifu</string>
+    <string name="home_view_all">Ona Zote</string>
+    <string name="home_no_history">Hakuna historia bado</string>
+    <string name="home_no_history_desc">Vitu vilivyokaguliwa vitaonekana hapa.</string>
+
+    <!-- Scanner -->
+    <string name="scan_title">Ukaguzi Maalum</string>
+    <string name="scan_subtitle">Thibitisha maudhui yanayotiliwa shaka kwa hatari zinazoweza kutokea.</string>
+    <string name="scan_select_source">CHAGUA CHANZO</string>
+    <string name="scan_analyze">Chambua na SmartLens</string>
+    <string name="scan_msg_label">Maudhui ya Ujumbe</string>
+    <string name="scan_url_label">URL ya Tovuti</string>
+    <string name="scan_screenshot_label">Picha ya Skrini</string>
+    <string name="scan_doc_label">Nyaraka</string>
+    <string name="scan_other_label">Maandishi Mengine</string>
+    <string name="scan_msg_hint">Bandika maandishi, SMS, au barua pepe hapa...</string>
+    <string name="scan_url_hint">https://mfano-wa-hatari.com</string>
+    <string name="scan_generic_hint">Bandika au andika maelezo hapa...</string>
+
+    <!-- QR Scanner -->
+    <string name="qr_title">Skena msimbo wa QR</string>
+    <string name="qr_hint">Weka msimbo wa QR ndani ya fremu</string>
+    <string name="qr_detected">QR Imetambuliwa...</string>
+    <string name="qr_processing">Inachambua...</string>
+    <string name="qr_invalid">Msimbo wa QR batili</string>
+
+    <!-- Intelligence Report -->
+    <string name="report_title">Ripoti ya Ujasusi</string>
+    <string name="report_section_find">TULIPATA NINI?</string>
+    <string name="report_section_why">KWA NINI?</string>
+    <string name="report_section_confidence">TUNAJIAMINI KWA KIASI GANI?</string>
+    <string name="report_section_action">UNAPASWA KUFANYA NINI?</string>
+    <string name="report_confidence_label">Uhakika wa Uchambuzi: %1$d%%</string>
+    <string name="report_verdict_label">Tathmini ya SmartLens</string>
+    <string name="report_next_step">Hatua Inayofuata Inayopendekezwa</string>
+    <string name="report_back_home">Rudi Nyumbani</string>
+    <string name="report_disclaimer">SmartLens hutoa uchambuzi wa hatari unaoendeshwa na AI. Tumia busara yako kabla ya kuchukua hatua.</string>
+
+    <!-- Settings -->
+    <string name="settings_personal">Taarifa Binafsi</string>
+    <string name="settings_account">Usalama wa Akaunti</string>
+    <string name="settings_sign_out">Ondoka</string>
+    <string name="settings_pref">Mapendeleo ya Usalama</string>
+    <string name="settings_notif">Mipangilio ya Arifa</string>
+    <string name="settings_privacy">Udhibiti wa Faragha</string>
+    <string name="settings_policy">Sera ya Faragha</string>
+    <string name="settings_terms">Masharti ya Huduma</string>
+    <string name="settings_version">SmartLens v1.1.0</string>
+    <string name="settings_section_account">Akaunti</string>
+    <string name="settings_section_security">Usalama</string>
+    <string name="settings_section_about">Kuhusu</string>
+
+    <!-- Generic -->
+    <string name="nav_back">Nyuma</string>
+    <string name="nav_home">Nyumbani</string>
+    <string name="nav_scan">Skena</string>
+    <string name="nav_history">Historia</string>
+    <string name="nav_settings">Mipangilio</string>
+
+    <!-- Protection Shields -->
+    <string name="home_shields_title">Ulinzi wa Wakati Halisi</string>
+    <string name="home_sms_shield">Kinga ya SMS</string>
+    <string name="home_sms_shield_desc">Kagua ujumbe unaoingia kiotomatiki.</string>
+    <string name="home_call_shield">Kinga ya Simu</string>
+    <string name="home_call_shield_desc">Kagua na utambue wapigaji wanaotiliwa shaka.</string>
+    <string name="home_protection_active">Kinga zote zinafanya kazi</string>
+    <string name="home_protection_partial">Kinga kiasi inafanya kazi</string>
+    <string name="home_protection_inactive">Kinga zimezimwa</string>
+
+    <!-- Notifications -->
+    <string name="notif_threat_title">Hatari Imetambuliwa!</string>
+    <string name="notif_threat_desc">SmartLens imetambua hatari inayoweza kutokea katika ujumbe mpya.</string>
+    <string name="notif_channel_name">Arifa za Usalama za SmartLens</string>
+    <string name="notif_channel_desc">Arifa za hatari za usalama zilizotambuliwa na shughuli zinazotiliwa shaka.</string>
+</resources>
