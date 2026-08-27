@@ -350,15 +350,17 @@ private fun ActionTile(
 ) {
     Surface(
         modifier = modifier
-            .height(92.dp)
+            .heightIn(min = 92.dp)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surface,
         border = RowDefaults.borderStroke
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.SpaceBetween
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Surface(
                 shape = RoundedCornerShape(12.dp),
@@ -500,7 +502,7 @@ private fun SecondaryActionCard(
 ) {
     Surface(
         modifier = modifier
-            .height(64.dp)
+            .heightIn(min = 64.dp)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surface,
@@ -508,7 +510,9 @@ private fun SecondaryActionCard(
         shadowElevation = 1.dp
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {

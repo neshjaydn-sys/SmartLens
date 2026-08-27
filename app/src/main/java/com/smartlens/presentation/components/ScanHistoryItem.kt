@@ -10,12 +10,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.smartlens.domain.models.ScanResult
 import com.smartlens.presentation.theme.SmartLensDesignTokens
 import java.text.SimpleDateFormat
-import java.util.Locale
 
 @Composable
 fun ScanHistoryItem(
@@ -53,13 +51,13 @@ fun ScanHistoryItem(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                
+
                 Text(
                     text = scan.content,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    color = MaterialTheme.colorScheme.onSurface,
+                    softWrap = true
                 )
             }
             

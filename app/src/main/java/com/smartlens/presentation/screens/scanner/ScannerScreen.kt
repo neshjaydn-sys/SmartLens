@@ -267,7 +267,7 @@ private fun SourceChip(
 ) {
     Surface(
         modifier = modifier
-            .height(88.dp)
+            .heightIn(min = 88.dp)
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick),
         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
@@ -277,8 +277,10 @@ private fun SourceChip(
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier.padding(8.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 12.dp)
         ) {
             Icon(
                 imageVector = item.icon,
@@ -286,11 +288,11 @@ private fun SourceChip(
                 tint = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(24.dp)
             )
-            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = item.label,
                 color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 11.sp,
+                lineHeight = 14.sp,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                 textAlign = TextAlign.Center
             )

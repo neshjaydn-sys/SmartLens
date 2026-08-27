@@ -2,6 +2,7 @@ package com.smartlens.presentation.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
@@ -30,10 +31,12 @@ fun SmartLensCard(
         elevation = CardDefaults.cardElevation(
             defaultElevation = elevation
         ),
-        shape = MaterialTheme.shapes.medium
+        shape = MaterialTheme.shapes.large
     ) {
         Column(
-            modifier = Modifier.padding(SmartLensDesignTokens.spacing.medium),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(SmartLensDesignTokens.spacing.medium),
             content = content
         )
     }
