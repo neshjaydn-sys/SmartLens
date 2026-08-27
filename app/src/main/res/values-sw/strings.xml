@@ -39,6 +39,9 @@
     <string name="scan_url_label">URL ya Tovuti</string>
     <string name="scan_screenshot_label">Picha ya Skrini</string>
     <string name="scan_doc_label">Nyaraka</string>
+    <string name="scan_job_label">Maelezo ya Kazi</string>
+    <string name="scan_inv_label">Maelezo ya Uwekezaji</string>
+    <string name="scan_pay_label">Maelezo ya Malipo</string>
     <string name="scan_other_label">Maandishi Mengine</string>
     <string name="scan_msg_hint">Bandika maandishi, SMS, au barua pepe hapa...</string>
     <string name="scan_url_hint">https://mfano-wa-hatari.com</string>

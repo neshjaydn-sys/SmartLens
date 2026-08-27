@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
@@ -35,6 +36,10 @@ import com.smartlens.domain.models.*
 import com.smartlens.presentation.components.*
 import com.smartlens.presentation.state.ResultUiState
 import com.smartlens.presentation.theme.SmartLensTheme
+import com.smartlens.presentation.theme.StatusCritical
+import com.smartlens.presentation.theme.StatusRisk
+import com.smartlens.presentation.theme.StatusSafe
+import com.smartlens.presentation.theme.StatusWarning
 import com.smartlens.presentation.viewmodel.ResultViewModel
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
@@ -49,7 +54,10 @@ fun ResultScreen(
     viewModel: ResultViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val dateFormat = SimpleDateFormat("MMMM dd, yyyy 'at' HH:mm", Locale.getDefault())
+    val locale = LocalConfiguration.current.locales[0]
+    val dateFormat = remember(locale) {
+        SimpleDateFormat("MMMM dd, yyyy 'at' HH:mm", locale)
+    }
 
     LaunchedEffect(key1 = scanId) {
         viewModel.loadScanResult(scanId)
@@ -121,8 +129,8 @@ private fun ResultContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues),
-            contentPadding = PaddingValues(24.dp),
-            verticalArrangement = Arrangement.spacedBy(32.dp)
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
             item {
                 ResultHeader(onBack, onShare)
@@ -173,13 +181,10 @@ private fun ResultContent(
             }
 
             item {
-                Button(
-                    onClick = onDone,
-                    modifier = Modifier.fillMaxWidth().height(56.dp),
-                    shape = RoundedCornerShape(16.dp)
-                ) {
-                    Text(text = stringResource(R.string.report_back_home), fontWeight = FontWeight.ExtraBold)
-                }
+                SmartLensPrimaryButton(
+                    text = stringResource(R.string.report_back_home),
+                    onClick = onDone
+                )
             }
 
             item {
@@ -242,19 +247,19 @@ private fun ResultHeader(onBack: () -> Unit, onShare: () -> Unit) {
 @Composable
 private fun DominantRiskCard(score: Int, level: RiskLevel, confidence: Int, verificationStatus: VerificationStatus) {
     val levelColor = when (level) {
-        RiskLevel.SAFE -> MaterialTheme.colorScheme.primary
-        RiskLevel.WARNING -> Color(0xFFFED330)
-        RiskLevel.HIGH_RISK -> Color(0xFFF18A67)
-        RiskLevel.CRITICAL -> Color(0xFFEB3B5A)
+        RiskLevel.SAFE -> StatusSafe
+        RiskLevel.WARNING -> StatusWarning
+        RiskLevel.HIGH_RISK -> StatusRisk
+        RiskLevel.CRITICAL -> StatusCritical
     }
 
     Surface(
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.12f))
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(32.dp),
+            modifier = Modifier.fillMaxWidth().padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Box(contentAlignment = Alignment.Center) {
@@ -337,7 +342,7 @@ private fun ConfidenceSection(confidence: Int, status: VerificationStatus, uncer
             if (uncertainties.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "Areas of Uncertainty:",
+                    text = "Areas of uncertainty",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground
@@ -434,9 +439,9 @@ private fun SignalsSection(signals: List<RiskSignal>) {
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = when (signal.severity) {
-                    RiskLevel.SAFE -> MaterialTheme.colorScheme.primary.copy(alpha = 0.05f)
-                    RiskLevel.WARNING -> Color(0xFFFFF7ED)
-                    else -> Color(0xFFFDE8EB)
+                    RiskLevel.SAFE -> StatusSafe.copy(alpha = 0.08f)
+                    RiskLevel.WARNING -> StatusWarning.copy(alpha = 0.08f)
+                    else -> StatusCritical.copy(alpha = 0.08f)
                 }
             ) {
                 Row(
@@ -451,9 +456,9 @@ private fun SignalsSection(signals: List<RiskSignal>) {
                         },
                         contentDescription = null,
                         tint = when (signal.severity) {
-                            RiskLevel.SAFE -> MaterialTheme.colorScheme.primary
-                            RiskLevel.WARNING -> Color(0xFFD97706)
-                            else -> Color(0xFFEB3B5A)
+                            RiskLevel.SAFE -> StatusSafe
+                            RiskLevel.WARNING -> StatusWarning
+                            else -> StatusCritical
                         },
                         modifier = Modifier.size(20.dp)
                     )
@@ -548,12 +553,12 @@ private fun EvidenceSection(evidence: List<AnalysisEvidence>) {
 private fun ActionCard(action: String, riskLevel: RiskLevel) {
     val containerColor = when (riskLevel) {
         RiskLevel.SAFE -> MaterialTheme.colorScheme.primary
-        RiskLevel.WARNING -> Color(0xFFFED330)
-        RiskLevel.HIGH_RISK -> Color(0xFFF18A67)
-        RiskLevel.CRITICAL -> Color(0xFFEB3B5A)
+        RiskLevel.WARNING -> StatusWarning
+        RiskLevel.HIGH_RISK -> StatusRisk
+        RiskLevel.CRITICAL -> StatusCritical
     }
     
-    val contentColor = if (riskLevel == RiskLevel.WARNING) Color.DarkGray else Color.White
+    val contentColor = Color.White
 
     Surface(
         shape = RoundedCornerShape(24.dp),

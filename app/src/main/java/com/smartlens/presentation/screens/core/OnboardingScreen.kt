@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.smartlens.R
+import com.smartlens.presentation.components.SmartLensPrimaryButton
 import com.smartlens.presentation.theme.SmartLensTheme
 import com.smartlens.presentation.viewmodel.OnboardingViewModel
 import kotlinx.coroutines.launch
@@ -79,7 +80,7 @@ fun OnboardingScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(24.dp),
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
                 contentAlignment = Alignment.CenterEnd
             ) {
                 if (pagerState.currentPage < pages.size - 1) {
@@ -108,12 +109,12 @@ fun OnboardingScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(32.dp),
+                    .padding(horizontal = 24.dp, vertical = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 // Indicators
                 Row(
-                    modifier = Modifier.padding(bottom = 48.dp),
+                    modifier = Modifier.padding(bottom = 32.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     repeat(pages.size) { iteration ->
@@ -140,13 +141,10 @@ fun OnboardingScreen(
                     label = "buttonTransition"
                 ) { isLastPage ->
                     if (isLastPage) {
-                        Button(
-                            onClick = onComplete,
-                            modifier = Modifier.fillMaxWidth().height(56.dp),
-                            shape = RoundedCornerShape(16.dp)
-                        ) {
-                            Text(text = stringResource(R.string.onboarding_get_started), fontWeight = FontWeight.ExtraBold)
-                        }
+                        SmartLensPrimaryButton(
+                            text = stringResource(R.string.onboarding_get_started),
+                            onClick = onComplete
+                        )
                     } else {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -193,18 +191,18 @@ private fun OnboardingPageContent(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 32.dp),
+            .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         OnboardingIllustration(icon = page.icon)
 
-        Spacer(modifier = Modifier.height(64.dp))
+        Spacer(modifier = Modifier.height(40.dp))
 
         Text(
             text = page.title,
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Black,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onBackground,
             letterSpacing = (-0.5).sp
@@ -228,7 +226,7 @@ private fun OnboardingIllustration(icon: ImageVector) {
     val outlineColor = MaterialTheme.colorScheme.outline
     
     Box(
-        modifier = Modifier.size(200.dp),
+        modifier = Modifier.size(176.dp),
         contentAlignment = Alignment.Center
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
@@ -250,13 +248,13 @@ private fun OnboardingIllustration(icon: ImageVector) {
         Surface(
             shape = CircleShape,
             color = MaterialTheme.colorScheme.primaryContainer,
-            modifier = Modifier.size(80.dp),
+            modifier = Modifier.size(72.dp),
             shadowElevation = 4.dp
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                modifier = Modifier.padding(20.dp),
+                modifier = Modifier.padding(18.dp),
                 tint = MaterialTheme.colorScheme.primary
             )
         }

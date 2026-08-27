@@ -44,10 +44,6 @@ import androidx.compose.ui.unit.sp
 import com.smartlens.presentation.navigation.AppRoutes
 import com.smartlens.presentation.theme.SmartLensTheme
 
-private val DarkNavBackground = Color(0xFF20272B)
-private val TealAccent = Color(0xFF2BCBBA)
-private val MutedNav = Color(0xFF94A3B8)
-
 @Composable
 fun SmartLensBottomBar(
     currentRoute: String?,
@@ -63,9 +59,10 @@ fun SmartLensBottomBar(
             .padding(bottom = 20.dp)
             .navigationBarsPadding()
             .fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
-        color = DarkNavBackground,
-        shadowElevation = 8.dp
+        shape = RoundedCornerShape(24.dp),
+        color = androidx.compose.material3.MaterialTheme.colorScheme.surface,
+        shadowElevation = 6.dp,
+        border = androidx.compose.foundation.BorderStroke(1.dp, androidx.compose.material3.MaterialTheme.colorScheme.outline.copy(alpha = 0.12f))
     ) {
         Row(
             modifier = Modifier
@@ -102,7 +99,11 @@ fun SmartLensBottomBar(
             )
 
             items.forEach { item ->
-                val isSelected = currentRoute == item.route
+                val isSelected = if (item.route == AppRoutes.ScanCamera.route) {
+                    currentRoute == AppRoutes.ScanCamera.route || currentRoute == AppRoutes.Scan.route
+                } else {
+                    currentRoute == item.route
+                }
                 SmartLensBottomNavItem(
                     item = item,
                     isSelected = isSelected
@@ -130,7 +131,7 @@ private fun SmartLensBottomNavItem(
     )
 
     val contentColor by animateColorAsState(
-        targetValue = if (isSelected) TealAccent else MutedNav,
+        targetValue = if (isSelected) androidx.compose.material3.MaterialTheme.colorScheme.primary else androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
         animationSpec = tween(durationMillis = 200),
         label = "navItemColor"
     )
@@ -150,7 +151,7 @@ private fun SmartLensBottomNavItem(
                 indication = null,
                 onClick = item.onClick
             )
-            .padding(vertical = 4.dp, horizontal = 12.dp),
+            .padding(vertical = 4.dp, horizontal = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -158,7 +159,7 @@ private fun SmartLensBottomNavItem(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(TealAccent.copy(alpha = backgroundAlpha)),
+                .background(androidx.compose.material3.MaterialTheme.colorScheme.primaryContainer.copy(alpha = backgroundAlpha)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -174,7 +175,7 @@ private fun SmartLensBottomNavItem(
         Text(
             text = item.label,
             color = contentColor,
-            fontSize = 10.sp,
+            fontSize = 11.sp,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
         )
     }
@@ -193,7 +194,7 @@ fun SmartLensBottomBarPreview() {
     SmartLensTheme {
         Box(
             modifier = Modifier
-                .background(Color(0xFFEFF3F5))
+                .background(androidx.compose.material3.MaterialTheme.colorScheme.background)
                 .padding(20.dp),
             contentAlignment = Alignment.BottomCenter
         ) {

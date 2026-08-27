@@ -6,7 +6,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -26,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -120,8 +118,8 @@ private fun HomeScreenContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-                contentPadding = PaddingValues(24.dp),
-                verticalArrangement = Arrangement.spacedBy(32.dp)
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
                 item {
                     HomeHeader()
@@ -213,15 +211,17 @@ private fun MainSecurityCard(onScan: () -> Unit, isProtected: Boolean) {
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.98f else 1f, label = "cardScale")
 
-    val containerColor = if (isProtected) 
-        MaterialTheme.colorScheme.primaryContainer 
-    else 
-        MaterialTheme.colorScheme.surfaceVariant
+    val containerColor = if (isProtected) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.surface
+    }
 
-    val contentColor = if (isProtected) 
-        Color.White 
-    else 
-        MaterialTheme.colorScheme.onSurfaceVariant
+    val contentColor = if (isProtected) {
+        MaterialTheme.colorScheme.onPrimary
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
 
     Surface(
         modifier = Modifier
@@ -232,25 +232,11 @@ private fun MainSecurityCard(onScan: () -> Unit, isProtected: Boolean) {
                 indication = null,
                 onClick = onScan
             ),
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(24.dp),
         color = containerColor,
-        shadowElevation = 2.dp
+        shadowElevation = 3.dp
     ) {
-        Box(modifier = Modifier.fillMaxWidth()) {
-            // Decorative focus ring
-            Canvas(modifier = Modifier.size(180.dp).align(Alignment.TopEnd).offset(x = 40.dp, y = (-40).dp)) {
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            contentColor.copy(alpha = 0.15f),
-                            Color.Transparent
-                        )
-                    ),
-                    radius = size.maxDimension
-                )
-            }
-
-            Column(modifier = Modifier.padding(28.dp)) {
+        Column(modifier = Modifier.padding(24.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Surface(
                         shape = CircleShape,
@@ -264,7 +250,7 @@ private fun MainSecurityCard(onScan: () -> Unit, isProtected: Boolean) {
                             modifier = Modifier.padding(12.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.width(16.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
                             text = stringResource(R.string.home_security_title),
@@ -283,7 +269,7 @@ private fun MainSecurityCard(onScan: () -> Unit, isProtected: Boolean) {
                     }
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
                 
                 Text(
                     text = stringResource(R.string.home_security_desc),
@@ -292,17 +278,17 @@ private fun MainSecurityCard(onScan: () -> Unit, isProtected: Boolean) {
                     lineHeight = 22.sp
                 )
 
-                Spacer(modifier = Modifier.height(28.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
                 Button(
                     onClick = onScan,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = MaterialTheme.shapes.medium,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color.White,
                         contentColor = MaterialTheme.colorScheme.primary
                     ),
-                    contentPadding = PaddingValues(16.dp)
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
                 ) {
                     Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
@@ -311,7 +297,6 @@ private fun MainSecurityCard(onScan: () -> Unit, isProtected: Boolean) {
             }
         }
     }
-}
 
 @Composable
 private fun QuickActionsSection(
@@ -365,9 +350,9 @@ private fun ActionTile(
 ) {
     Surface(
         modifier = modifier
-            .height(100.dp)
+            .height(92.dp)
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surface,
         border = RowDefaults.borderStroke
     ) {
@@ -378,13 +363,13 @@ private fun ActionTile(
             Surface(
                 shape = RoundedCornerShape(12.dp),
                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.size(40.dp)
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(8.dp)
+                    modifier = Modifier.padding(10.dp)
                 )
             }
             Text(
@@ -517,12 +502,13 @@ private fun SecondaryActionCard(
         modifier = modifier
             .height(64.dp)
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = RowDefaults.borderStroke
+        border = RowDefaults.borderStroke,
+        shadowElevation = 1.dp
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = Modifier.padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
@@ -559,8 +545,8 @@ private fun ShieldsSection(
         )
         Spacer(modifier = Modifier.height(16.dp))
         Surface(
-            shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface,
             border = RowDefaults.borderStroke
         ) {
             Column(modifier = Modifier.padding(vertical = 8.dp)) {
@@ -598,7 +584,7 @@ private fun ShieldRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(24.dp, 16.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
@@ -613,7 +599,7 @@ private fun ShieldRow(
                 modifier = Modifier.padding(10.dp)
             )
         }
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,

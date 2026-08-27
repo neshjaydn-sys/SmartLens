@@ -90,8 +90,8 @@ private fun SettingsScreenContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-                contentPadding = PaddingValues(24.dp),
-                verticalArrangement = Arrangement.spacedBy(24.dp)
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 item {
                     SettingsHeader(uiState.user)
@@ -149,8 +149,8 @@ private fun SettingsHeader(user: User?) {
         modifier = Modifier.fillMaxWidth()
     ) {
         Box(
-            modifier = Modifier
-                .size(72.dp)
+        modifier = Modifier
+            .size(64.dp)
                 .clip(CircleShape)
                 .background(
                     Brush.linearGradient(
@@ -167,7 +167,7 @@ private fun SettingsHeader(user: User?) {
             )
         }
 
-        Spacer(modifier = Modifier.width(20.dp))
+        Spacer(modifier = Modifier.width(16.dp))
 
         Column {
             Text(
@@ -253,7 +253,7 @@ private fun StatCard(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surface,
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
     ) {
@@ -298,8 +298,8 @@ private fun SettingsSection(
             modifier = Modifier.padding(start = 4.dp)
         )
         Surface(
-            shape = RoundedCornerShape(26.dp),
-            color = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface,
             border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
         ) {
             Column {
@@ -324,7 +324,7 @@ private fun SettingsItem(data: SettingsItemData) {
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = data.onClick)
-            .padding(20.dp),
+            .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -381,7 +381,7 @@ private fun PrivacyDialog(onDismiss: () -> Unit) {
                 Text("Got it")
             }
         },
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(20.dp),
         containerColor = MaterialTheme.colorScheme.surface
     )
 }

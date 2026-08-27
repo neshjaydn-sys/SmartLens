@@ -35,6 +35,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.smartlens.R
 import com.smartlens.core.common.UiState
 import com.smartlens.domain.models.ScanType
+import com.smartlens.presentation.components.SmartLensPrimaryButton
 import com.smartlens.presentation.components.SmartLensTextField
 import com.smartlens.presentation.theme.SmartLensTheme
 import com.smartlens.presentation.viewmodel.ScanViewModel
@@ -131,14 +132,14 @@ private fun ScannerScreenContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-                contentPadding = PaddingValues(24.dp),
-                verticalArrangement = Arrangement.spacedBy(28.dp)
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
                 item {
                     Text(
                         text = stringResource(R.string.scan_title),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Black,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Text(
@@ -173,17 +174,11 @@ private fun ScannerScreenContent(
                 }
 
                 item {
-                    Button(
+                    SmartLensPrimaryButton(
+                        text = if (analysisState is UiState.Error) "Retry Analysis" else stringResource(R.string.scan_analyze),
                         onClick = { onAnalyze(selectedType) },
-                        modifier = Modifier.fillMaxWidth().height(56.dp),
-                        enabled = content.isNotBlank() && (analysisState is UiState.Idle || analysisState is UiState.Error),
-                        shape = RoundedCornerShape(16.dp)
-                    ) {
-                        Text(
-                            text = if (analysisState is UiState.Error) "Retry Analysis" else stringResource(R.string.scan_analyze), 
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                    }
+                        enabled = content.isNotBlank() && (analysisState is UiState.Idle || analysisState is UiState.Error)
+                    )
 
                     if (analysisState is UiState.Error) {
                         Text(
@@ -203,7 +198,7 @@ private fun ScannerScreenContent(
 @Composable
 private fun ScannerTopBar(onBack: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onBack) {
@@ -229,7 +224,7 @@ private fun SourceGrid(
         SourceItem(stringResource(R.string.scan_other_label), Icons.Rounded.MoreHoriz, ScanType.TEXT)
     )
 
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SectionLabel(stringResource(R.string.scan_select_source))
         
         for (i in 0 until items.size step 3) {
@@ -272,11 +267,12 @@ private fun SourceChip(
 ) {
     Surface(
         modifier = modifier
-            .height(84.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .height(88.dp)
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick),
         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(20.dp),
+        shadowElevation = if (isSelected) 1.dp else 0.dp,
+        shape = RoundedCornerShape(16.dp),
         border = if (!isSelected) androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.1f)) else null
     ) {
         Column(
@@ -309,11 +305,11 @@ private fun ScannerInputArea(
     onContentChange: (String) -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surface,
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.1f))
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = when (selectedType) {
                     ScanType.MESSAGE -> stringResource(R.string.scan_msg_label)
@@ -327,7 +323,7 @@ private fun ScannerInputArea(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(12.dp))
             
             SmartLensTextField(
                 value = content,
