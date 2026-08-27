@@ -142,23 +142,33 @@ private fun AnalysisScreenContent(
             Spacer(modifier = Modifier.height(40.dp))
 
             // Pipeline Stages
-            Column(
+            Surface(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp,
+                    MaterialTheme.colorScheme.outline.copy(alpha = 0.12f)
+                )
             ) {
-                stages.forEachIndexed { index, stage ->
-                    PipelineStageRow(
-                        label = when (stage) {
-                            UiState.Preparing -> "Preparing environment"
-                            UiState.Extracting -> "Extracting content signals"
-                            UiState.Analyzing -> "Analyzing threat patterns"
-                            UiState.Verifying -> "Verifying consistency"
-                            UiState.Calculating -> "Calculating trust score"
-                            else -> ""
-                        },
-                        isActive = index == currentStageIndex,
-                        isCompleted = index < currentStageIndex
-                    )
+                Column(
+                    modifier = Modifier.padding(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    stages.forEachIndexed { index, stage ->
+                        PipelineStageRow(
+                            label = when (stage) {
+                                UiState.Preparing -> "Preparing environment"
+                                UiState.Extracting -> "Extracting content signals"
+                                UiState.Analyzing -> "Analyzing threat patterns"
+                                UiState.Verifying -> "Verifying consistency"
+                                UiState.Calculating -> "Calculating trust score"
+                                else -> ""
+                            },
+                            isActive = index == currentStageIndex,
+                            isCompleted = index < currentStageIndex
+                        )
+                    }
                 }
             }
 
